@@ -1,11 +1,17 @@
 # Living Data Garden ⚘.⋆˚࿔ ✽
-An IoT- and AI-enabled environmental data experience that transforms real-time conditions into a living, interactive garden people can understand and act on.
-   ✿ This repo is the Android app that will anable users to visualize the digital garden.
+An IoT- and AI-enabled affective data visualization system across phygital and digital interfaces. It translates invisible real-time metrics—air quality, water use, and energy consumption—into a living, interactive garden you can see and feel, where healthy conditions help flowers bloom and environmental stress causes them to wilt.
 
-# Categories
-Data Visualization, Illustration, Motion Graphics, Front-End Development, Physical Computing, AI
+It is part of a phygital public-space experience inspired by Mérida's seasonal flower exhibition (*El Paseo de las Flores*). Designed as a three-station ecosystem.
 
-# Read the case study
+✿ Alongside support for backend environmental data and physical hardware interaction, this repository holds the digital interface for **Living Data Garden**—built to connect with a physical garden setup so people can view the garden state and interact with its environmental data across both.
+
+## Research Artifact
+**Living Data Garden** doubles as a Research through Design (RtD) artifact grounded in Informatics, Human-Computer Interaction (HCI), and Human-Information Interaction (HII). It investigates how people perceive, make sense of, and collaboratively engage with environmental information in shared public spaces. (It will be adapted.)
+
+## Categories
+Data Visualization,Illustration, Motion Graphics,Front-End Development,Physical Computing,AI
+
+## Read the case study
 https://readymag.website/u1098496475/5404817/welcometothegarden/
 
 𖡼.𖤣 𖥧 𖡼.𖤣𖥧 . 𖡼.𖤣 𖥧 𖡼.𖤣 𖥧
