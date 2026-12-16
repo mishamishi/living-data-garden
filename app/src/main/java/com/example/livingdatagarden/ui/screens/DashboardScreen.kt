@@ -241,8 +241,10 @@ private fun HealthCard() {
 }
 
 @Composable
-fun DashboardScreen(onHome: () -> Unit) {
-    val vm: GardenViewModel = viewModel() //demos
+fun DashboardScreen(
+    vm: GardenViewModel,
+    onHome: () -> Unit
+) {
     val stats = listOf(
         FlowerStat(
             R.drawable.dash_flower_air, "72", "Air quality\nindex (AQI)", "Blooming",
@@ -262,7 +264,6 @@ fun DashboardScreen(onHome: () -> Unit) {
             listOf(0.85f, 0.70f, 0.45f, 0.25f, 0.15f, 0.15f, 0.25f, 0.45f, 0.70f, 0.82f),
             "Energy flower"
         )
-
     )
 
     Column(
@@ -384,5 +385,5 @@ fun DashboardScreen(onHome: () -> Unit) {
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 fun DashboardPreview() {
-    DashboardScreen(onHome = {})
+    DashboardScreen(vm = viewModel(), onHome = {})
 }

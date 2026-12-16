@@ -16,18 +16,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.livingdatagarden.AppSettings
 import com.example.livingdatagarden.GardenFont
 import com.example.livingdatagarden.R
+import com.example.livingdatagarden.model.DataMode
 import com.example.livingdatagarden.rememberNow
+import com.example.livingdatagarden.ui.GardenViewModel
 import com.example.livingdatagarden.updatedLabel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import com.example.livingdatagarden.model.DataMode
-import com.example.livingdatagarden.ui.GardenViewModel
 
 private val Ink = Color(0xFF1A1A1A)
 private val Muted = Color(0xFF6B6B6B)
@@ -99,9 +98,12 @@ private fun ToggleSegment(label: String, selected: Boolean, modifier: Modifier, 
 }
 
 @Composable
-fun HomeScreen(onDashboard: () -> Unit) {
+fun HomeScreen(
+    vm: GardenViewModel,
+    onDashboard: () -> Unit
+) {
     val now by rememberNow()
-    var live by remember { mutableStateOf(true) }
+    val state by vm.state.collectAsState()
 
     Column(
         modifier = Modifier
@@ -220,8 +222,17 @@ fun HomeScreen(onDashboard: () -> Unit) {
             Modifier.fillMaxWidth().padding(horizontal = 24.dp).height(52.dp)
         ) {
             Row(Modifier.fillMaxSize().padding(6.dp)) {
-                ToggleSegment("Live", live, Modifier.weight(1f)) { live = true }
-                ToggleSegment("Manual", !live, Modifier.weight(1f)) { live = false }
+                ToggleSegment(
+                    label = "Live",
+                    selected = state.mode == DataMode.LIVE,
+                    modifier = Modifier.weight(1f)
+                ) { vm.setMode(DataMode.LIVE) }
+
+                ToggleSegment(
+                    label = "Manual",
+                    selected = state.mode == DataMode.MANUAL,
+                    modifier = Modifier.weight(1f)
+                ) { vm.setMode(DataMode.MANUAL) }
             }
         }
 
@@ -240,6 +251,5 @@ fun HomeScreen(onDashboard: () -> Unit) {
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 fun HomePreview() {
-    HomeScreen(onDashboard = {})
+    HomeScreen(vm = viewModel(), onDashboard = {})
 }
-
