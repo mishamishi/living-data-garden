@@ -1,4 +1,4 @@
-package com.example.livingdatagarden
+package com.example.livingdatagarden.ui.screens
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -16,6 +16,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.livingdatagarden.AppSettings
+import com.example.livingdatagarden.GardenFont
+import com.example.livingdatagarden.R
+import com.example.livingdatagarden.rememberNow
+import com.example.livingdatagarden.updatedLabel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

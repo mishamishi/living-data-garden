@@ -1,9 +1,12 @@
-package com.example.livingdatagarden
+package com.example.livingdatagarden.ui
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.livingdatagarden.ui.screens.DashboardScreen
+import com.example.livingdatagarden.ui.screens.HomeScreen
+import com.example.livingdatagarden.ui.screens.LoadingScreen
 
 sealed class Screen(val route: String) {
     object Loading : Screen("loading")

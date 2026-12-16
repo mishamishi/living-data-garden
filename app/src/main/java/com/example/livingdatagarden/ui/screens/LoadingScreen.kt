@@ -1,4 +1,4 @@
-package com.example.livingdatagarden
+package com.example.livingdatagarden.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -16,6 +16,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.livingdatagarden.GardenFont
+import com.example.livingdatagarden.R
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date

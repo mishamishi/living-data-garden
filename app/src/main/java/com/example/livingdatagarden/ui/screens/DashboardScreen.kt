@@ -1,4 +1,4 @@
-package com.example.livingdatagarden
+package com.example.livingdatagarden.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.Canvas
@@ -28,6 +28,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.livingdatagarden.AppSettings
+import com.example.livingdatagarden.GardenFont
+import com.example.livingdatagarden.R
+import com.example.livingdatagarden.updatedLabel
 import java.util.Date
 
 private val InkColor = Color(0xFF1A1A1A)
@@ -119,7 +123,12 @@ private fun FlowerCard(stat: FlowerStat) {
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(stat.value, fontFamily = GardenFont, fontSize = 28.sp, color = InkColor)
+                        Text(
+                            stat.value,
+                            fontFamily = GardenFont,
+                            fontSize = 28.sp,
+                            color = InkColor
+                        )
                         Spacer(Modifier.width(6.dp))
                         Text(
                             stat.label,
@@ -130,12 +139,22 @@ private fun FlowerCard(stat: FlowerStat) {
                             modifier = Modifier.weight(1f)
                         )
                         Column(Modifier.width(92.dp), horizontalAlignment = Alignment.End) {
-                            Text(stat.status, fontFamily = GardenFont, fontSize = 11.sp, color = stat.color)
+                            Text(
+                                stat.status,
+                                fontFamily = GardenFont,
+                                fontSize = 11.sp,
+                                color = stat.color
+                            )
                             Spacer(Modifier.height(2.dp))
                             StatusBar(stat.fill, stat.color, Modifier.fillMaxWidth())
                         }
                     }
-                    Text("Last 24 hours", fontFamily = GardenFont, fontSize = 10.sp, color = MutedColor)
+                    Text(
+                        "Last 24 hours",
+                        fontFamily = GardenFont,
+                        fontSize = 10.sp,
+                        color = MutedColor
+                    )
                     SparkChart(stat.series, stat.chartColor, Modifier.fillMaxWidth().height(34.dp))
                     Box(Modifier.fillMaxWidth()) {
                         Text(
@@ -338,7 +357,12 @@ fun DashboardScreen(onHome: () -> Unit) {
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text("Hide", fontFamily = GardenFont, fontSize = 13.sp, color = MutedColor)
-                        Text("Dashboard", fontFamily = GardenFont, fontSize = 22.sp, color = InkColor)
+                        Text(
+                            "Dashboard",
+                            fontFamily = GardenFont,
+                            fontSize = 22.sp,
+                            color = InkColor
+                        )
                     }
                 }
                 Image(
