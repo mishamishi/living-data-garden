@@ -42,12 +42,9 @@ class GardenViewModel : ViewModel() {
         // Agua y energía simuladas: se actualizan cada 5 segundos
         viewModelScope.launch {
             while (true) {
-                publish(
-                    _state.value.copy(
-                        water = waterSource.getValue(),
-                        energy = energySource.getValue()
-                    )
-                )
+                val water = waterSource.getValue()
+                val energy = energySource.getValue()
+                publish(_state.value.copy(water = water, energy = energy))
                 delay(5_000)
             }
         }
@@ -58,9 +55,9 @@ class GardenViewModel : ViewModel() {
     fun refreshAir() {
         viewModelScope.launch {
             try {
-                publish(_state.value.copy(air = airSource.fetch(), airError = false))
+                val reading = airSource.fetch()
+                publish(_state.value.copy(air = reading, airError = false))
             } catch (e: Exception) {
-                // Sin conexión: se conserva el último dato y se marca el error
                 publish(_state.value.copy(airError = true))
             }
         }
@@ -74,11 +71,12 @@ class GardenViewModel : ViewModel() {
     // Saves the new stage
     //update notification when a flower changes its stage
     private fun publish(newState: GardenUiState) {
+        android.util.Log.d("Garden", "water=${newState.water} energy=${newState.energy} aqi=${newState.air?.usAqi} airError=${newState.airError}")
         val old = _state.value
         _state.value = newState
-        emitIfChanged("Aire", old.airStage, newState.airStage)
-        emitIfChanged("Agua", old.waterStage, newState.waterStage)
-        emitIfChanged("Energía", old.energyStage, newState.energyStage)
+        emitIfChanged("air", old.airStage, newState.airStage)
+        emitIfChanged("water", old.waterStage, newState.waterStage)
+        emitIfChanged("energy", old.energyStage, newState.energyStage)
     }
 
     private fun emitIfChanged(name: String, from: FlowerStage?, to: FlowerStage?) {

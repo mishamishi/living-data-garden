@@ -33,6 +33,8 @@ import com.example.livingdatagarden.GardenFont
 import com.example.livingdatagarden.R
 import com.example.livingdatagarden.updatedLabel
 import java.util.Date
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.livingdatagarden.ui.GardenViewModel
 
 private val InkColor = Color(0xFF1A1A1A)
 private val MutedColor = Color(0xFF6B6B6B)
@@ -240,6 +242,7 @@ private fun HealthCard() {
 
 @Composable
 fun DashboardScreen(onHome: () -> Unit) {
+    val vm: GardenViewModel = viewModel() //demos
     val stats = listOf(
         FlowerStat(
             R.drawable.dash_flower_air, "72", "Air quality\nindex (AQI)", "Blooming",
@@ -259,6 +262,7 @@ fun DashboardScreen(onHome: () -> Unit) {
             listOf(0.85f, 0.70f, 0.45f, 0.25f, 0.15f, 0.15f, 0.25f, 0.45f, 0.70f, 0.82f),
             "Energy flower"
         )
+
     )
 
     Column(
