@@ -1,10 +1,14 @@
-package com.example.livingdatagarden.ui // debe coincidir con la carpeta donde está el archivo
+package com.example.livingdatagarden.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.livingdatagarden.data.AirQualitySource
+import com.example.livingdatagarden.data.AirSource
+import com.example.livingdatagarden.data.DataSource
+import com.example.livingdatagarden.data.simulators.SimulatedAirSource
 import com.example.livingdatagarden.data.simulators.SimulatedEnergySource
 import com.example.livingdatagarden.data.simulators.SimulatedWaterSource
+import com.example.livingdatagarden.model.DataMode
 import com.example.livingdatagarden.model.FlowerStage
 import com.example.livingdatagarden.model.GardenUiState
 import com.example.livingdatagarden.model.StageChange
@@ -18,60 +22,96 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-// fixed location - for now its Merida
+// fixed location (rw is Mérida)
 private const val LATITUDE = 20.97
 private const val LONGITUDE = -89.62
 
 class GardenViewModel : ViewModel() {
 
-    // Lo que las pantallas observan
+    // what the screen sees
     private val _state = MutableStateFlow(GardenUiState())
     val state: StateFlow<GardenUiState> = _state.asStateFlow()
 
-    // Avisa cuando una flor cambia de etapa (para las notificaciones)
+    // lets you know when a flower changes stages (for notifications)
     private val _stageChanges = MutableSharedFlow<StageChange>(extraBufferCapacity = 8)
     val stageChanges: SharedFlow<StageChange> = _stageChanges.asSharedFlow()
 
-    // Fuentes de datos
-    private val airSource = AirQualitySource(LATITUDE, LONGITUDE)
-    private val waterSource = SimulatedWaterSource { _state.value.usage.factor }
-    private val energySource = SimulatedEnergySource { _state.value.usage.factor }
+    private val usageFactor = { _state.value.usage.factor }
+
+    // ----  LIVE (toggle Live) ----
+    private val liveAir: AirSource = AirQualitySource(LATITUDE, LONGITUDE)
+    // water and energy will still use simulators until i figure out my electronics
+    private val liveWater: DataSource = SimulatedWaterSource { 1.0 }
+    private val liveEnergy: DataSource = SimulatedEnergySource { 1.0 }
+
+    // ----  MANUAL (toggle Manual): simulators
+    private val manualAir: AirSource = SimulatedAirSource(usageFactor)
+    private val manualWater: DataSource = SimulatedWaterSource(usageFactor)
+    private val manualEnergy: DataSource = SimulatedEnergySource(usageFactor)
+
+    // depends on the current mode
+    private val isLive: Boolean get() = _state.value.mode == DataMode.LIVE
+    private val airSource: AirSource get() = if (isLive) liveAir else manualAir
+    private val waterSource: DataSource get() = if (isLive) liveWater else manualWater
+    private val energySource: DataSource get() = if (isLive) liveEnergy else manualEnergy
 
     init {
         refreshAir()
-        // Agua y energía simuladas: se actualizan cada 5 segundos
+        // water and energy will update every 5 secs
         viewModelScope.launch {
             while (true) {
-                val water = waterSource.getValue()
-                val energy = energySource.getValue()
-                publish(_state.value.copy(water = water, energy = energy))
+                refreshWaterAndEnergy()
                 delay(5_000)
             }
         }
     }
 
-    // Dashboard calls it when it opens
-    // when it refreshes "Updated" de Home
+    // Dashboard calls it whenever it opens
+    // "Updated" at Home
     fun refreshAir() {
         viewModelScope.launch {
+            val mode = _state.value.mode
             try {
                 val reading = airSource.fetch()
+                // Si el usuario cambió de modo mientras esperábamos, se descarta esta lectura
+                if (_state.value.mode != mode) return@launch
                 publish(_state.value.copy(air = reading, airError = false))
             } catch (e: Exception) {
+                // Sin conexión: se conserva el último dato y se marca el error
                 publish(_state.value.copy(airError = true))
             }
         }
     }
 
-    // User control (for demos)
-    fun setUsage(level: UsageLevel) {
-        publish(_state.value.copy(usage = level))
+    private suspend fun refreshWaterAndEnergy() {
+        val water = waterSource.getValue()
+        val energy = energySource.getValue()
+        publish(_state.value.copy(water = water, energy = energy))
     }
 
-    // Saves the new stage
-    //update notification when a flower changes its stage
+    // Toggle Live / Manual
+    fun setMode(mode: DataMode) {
+        if (mode == _state.value.mode) return
+        // Se vacían los valores para no mezclar datos de los dos modos
+        // (y para no disparar avisos de cambio de etapa falsos)
+        publish(_state.value.copy(mode = mode, air = null, water = null, energy = null, airError = false))
+        refreshAir()
+        viewModelScope.launch { refreshWaterAndEnergy() }
+    }
+
+    // use level/normal/alto: only affects manual mode
+    fun setUsage(level: UsageLevel) {
+        publish(_state.value.copy(usage = level))
+        if (!isLive) {
+            refreshAir()
+            viewModelScope.launch { refreshWaterAndEnergy() }
+        }
+    }
+
+    // saves new state and notifies a flower changed stages (for notifications)
     private fun publish(newState: GardenUiState) {
-        android.util.Log.d("Garden", "water=${newState.water} energy=${newState.energy} aqi=${newState.air?.usAqi} airError=${newState.airError}")
+        // Log de prueba: bórralo cuando termines de probar
+        android.util.Log.d("Garden", "mode=${newState.mode} water=${newState.water} energy=${newState.energy} aqi=${newState.air?.usAqi} airError=${newState.airError}")
         val old = _state.value
         _state.value = newState
         emitIfChanged("air", old.airStage, newState.airStage)

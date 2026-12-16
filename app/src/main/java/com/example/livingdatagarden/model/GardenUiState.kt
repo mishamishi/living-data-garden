@@ -5,8 +5,12 @@ import com.example.livingdatagarden.data.AirCurrent
 // simulated use levels  (multiplies water and energy values)
 enum class UsageLevel(val factor: Double) { LOW(0.5), NORMAL(1.0), HIGH(1.5) }
 
+// manual vs live data mode toggle
+enum class DataMode { LIVE, MANUAL }
+
 // data needed to show the garden stages
 data class GardenUiState(
+    val mode: DataMode = DataMode.LIVE,
     val air: AirCurrent? = null,      // full air data (AQI, PM2.5, ozone, NO2)
     val water: Double? = null,        // l per h
     val energy: Double? = null,       // kWh

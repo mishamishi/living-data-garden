@@ -24,6 +24,10 @@ import com.example.livingdatagarden.updatedLabel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.example.livingdatagarden.model.DataMode
+import com.example.livingdatagarden.ui.GardenViewModel
 
 private val Ink = Color(0xFF1A1A1A)
 private val Muted = Color(0xFF6B6B6B)
