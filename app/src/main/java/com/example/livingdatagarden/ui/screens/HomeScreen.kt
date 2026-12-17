@@ -126,7 +126,7 @@ fun HomeScreen(
 
         TexturedBox(R.drawable.bg_bubble, Modifier.fillMaxWidth().height(84.dp)) {
             Text(
-                text = "Air’s quality is great today, so the air flower bloomed. Water and light are doing great as well.",
+                text = "Air’s quality is great today, so the air flower bloomed. Water and energy flowers are doing great as well.",
                 fontFamily = GardenFont,
                 fontSize = 15.sp,
                 lineHeight = 20.sp,
