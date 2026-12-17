@@ -35,6 +35,7 @@ import com.example.livingdatagarden.updatedLabel
 import java.util.Date
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.livingdatagarden.ui.GardenViewModel
+import com.example.livingdatagarden.model.FlowerStage
 
 private val InkColor = Color(0xFF1A1A1A)
 private val MutedColor = Color(0xFF6B6B6B)

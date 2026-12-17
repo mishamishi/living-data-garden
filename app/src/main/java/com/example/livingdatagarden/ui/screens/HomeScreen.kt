@@ -27,6 +27,8 @@ import com.example.livingdatagarden.updatedLabel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.livingdatagarden.ui.components.ReactiveGarden
+
 
 private val Ink = Color(0xFF1A1A1A)
 private val Muted = Color(0xFF6B6B6B)
@@ -133,7 +135,8 @@ fun HomeScreen(
             )
         }
 
-        GardenIllustration(Modifier.fillMaxWidth().height(220.dp))
+        ReactiveGarden(state, Modifier.fillMaxWidth().height(220.dp))
+
 
         Row(
             modifier = Modifier.fillMaxWidth(),
