@@ -3,7 +3,7 @@ package com.example.livingdatagarden.model
 import com.example.livingdatagarden.data.AirCurrent
 
 // simulated use levels  (multiplies water and energy values)
-enum class UsageLevel(val factor: Double) { LOW(0.5), NORMAL(1.0), HIGH(1.5) }
+enum class UsageLevel(val factor: Double) { LOW(0.5), NORMAL(1.0), HIGH(3.5) }
 
 // manual vs live data mode toggle
 enum class DataMode { LIVE, MANUAL }
