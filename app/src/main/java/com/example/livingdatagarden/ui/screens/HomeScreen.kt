@@ -28,7 +28,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.example.livingdatagarden.ui.components.ReactiveGarden
-
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import java.util.Calendar
+import kotlin.math.roundToInt
 
 private val Ink = Color(0xFF1A1A1A)
 private val Muted = Color(0xFF6B6B6B)
@@ -236,6 +239,39 @@ fun HomeScreen(
                     selected = state.mode == DataMode.MANUAL,
                     modifier = Modifier.weight(1f)
                 ) { vm.setMode(DataMode.MANUAL) }
+            }
+        }
+
+        // Time travel: only in Manual mode
+        if (state.mode == DataMode.MANUAL) {
+            Spacer(Modifier.height(8.dp))
+            val shownHour = state.hour ?: Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(start = 4.dp)
+                ) {
+                    Text("Time travel", fontFamily = GardenFont, fontSize = 11.sp, color = Muted)
+                    Text(   // tap the time to go back to now
+                        String.format(Locale.getDefault(), "%02d:00", shownHour),
+                        fontFamily = GardenFont, fontSize = 17.sp, color = Ink,
+                        modifier = Modifier.clickable { vm.setHour(null) }
+                    )
+                }
+                Slider(
+                    value = shownHour.toFloat(),
+                    onValueChange = { vm.setHour(it.roundToInt()) },
+                    valueRange = 0f..23f,
+                    steps = 22,
+                    colors = SliderDefaults.colors(
+                        thumbColor = Ink,
+                        activeTrackColor = Ink,
+                        inactiveTrackColor = Color(0x33000000),
+                        activeTickColor = Color.Transparent,
+                        inactiveTickColor = Color.Transparent
+                    )
+                )
             }
         }
 

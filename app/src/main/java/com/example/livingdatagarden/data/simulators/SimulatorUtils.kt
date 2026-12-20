@@ -5,8 +5,11 @@ import kotlin.random.Random
 
 //shared by all 3 simulators
 
-//returns the current hour (0 to 23), the simulators use this to pick the morning, day, afternoon or night pattern
-internal fun hourOfDay(): Int = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+// Simulated time of day. null = use the real clock (set by the Home time-travel slider)
+internal var simulatedHour: Int? = null
+
+internal fun hourOfDay(): Int =
+    simulatedHour ?: Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
 
 // random numbers from results
 //base number shifts it up or down by up to 10%

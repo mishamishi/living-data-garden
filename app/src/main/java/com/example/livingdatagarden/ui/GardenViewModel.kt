@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.example.livingdatagarden.data.simulators.simulatedHour
 
 // fixed location (rw is Mérida)
 private const val LATITUDE = 20.97
@@ -92,9 +93,9 @@ class GardenViewModel : ViewModel() {
     // Toggle Live / Manual
     fun setMode(mode: DataMode) {
         if (mode == _state.value.mode) return
-        // Se vacían los valores para no mezclar datos de los dos modos
-        // (y para no disparar avisos de cambio de etapa falsos)
-        publish(_state.value.copy(mode = mode, air = null, water = null, energy = null, airError = false))
+        simulatedHour = null   // back to the real clock when switching modes
+        // gets rid of old data so there are no fake alerts
+        publish(_state.value.copy(mode = mode, hour = null, air = null, water = null, energy = null, airError = false))
         refreshAir()
         viewModelScope.launch { refreshWaterAndEnergy() }
     }
@@ -124,4 +125,14 @@ class GardenViewModel : ViewModel() {
             _stageChanges.tryEmit(StageChange(name, from, to))
         }
     }
+    // time travel
+    fun setHour(hour: Int?) {
+        simulatedHour = hour
+        publish(_state.value.copy(hour = hour))
+        if (!isLive) {
+            refreshAir()
+            viewModelScope.launch { refreshWaterAndEnergy() }
+        }
+    }
 }
+

@@ -15,6 +15,7 @@ data class GardenUiState(
     val water: Double? = null,        // l per h
     val energy: Double? = null,       // kWh
     val usage: UsageLevel = UsageLevel.NORMAL,
+    val hour: Int? = null,            // time travel: simulated hour, null = real time
     val airError: Boolean = false     // air error (no connection)
 ) {
     // flower stage
