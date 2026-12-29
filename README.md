@@ -6,7 +6,7 @@ Living Data Garden is an IoT- and AI-enabled affective data visualization system
 ✿ Alongside support for backend environmental data and physical hardware interaction, this repository holds the digital interface for **Living Data Garden**—built to connect with a physical garden setup so people can view the garden state and interact with its environmental data across both.
 
 ## Research Artifact
-**Living Data Garden** doubles as a Research through Design (RtD) artifact grounded in Informatics, Human-Computer Interaction (HCI), and Human-Information Interaction (HII). It investigates how people perceive, make sense of, and collaboratively engage with environmental information in shared public spaces. (It will be adapted to use only air quality as a case study.)
+**Living Data Garden** doubles as a Research through Design (RtD) artifact grounded in Informatics, Human-Computer Interaction (HCI), and Human-Information Interaction (HII). It investigates how people perceive, make sense of, and collaboratively engage with environmental information in shared public spaces. For research purposes, the system will be adapted to focus exclusively on air quality as a case study.
 
 ## Categories
 Data Visualization,Illustration, Motion Graphics,Front-End Development,Physical Computing,AI
