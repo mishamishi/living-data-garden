@@ -3,7 +3,7 @@ package com.example.livingdatagarden.model
 import com.example.livingdatagarden.data.AirCurrent
 
 // simulated use levels  (multiplies water and energy values)
-enum class UsageLevel(val factor: Double) { LOW(0.5), NORMAL(1.0), HIGH(3.5) }
+enum class UsageLevel(val factor: Double) { LOW(0.5), NORMAL(1.0), HIGH(2.0) }
 
 // manual vs live data mode toggle
 enum class DataMode { LIVE, MANUAL }
@@ -14,7 +14,7 @@ data class GardenUiState(
     val air: AirCurrent? = null,      // full air data (AQI, PM2.5, ozone, NO2)
     val water: Double? = null,        // l per h
     val energy: Double? = null,       // kWh
-    val usage: UsageLevel = UsageLevel.NORMAL,
+    val usage: UsageLevel = UsageLevel.HIGH,
     val hour: Int? = null,            // time travel: simulated hour, null = real time
     val airError: Boolean = false     // air error (no connection)
 ) {
