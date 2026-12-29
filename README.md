@@ -1,5 +1,5 @@
 # Living Data Garden ⚘.⋆˚࿔ ✽
-Living Data Garden is an IoT- and AI-enabled affective data visualization system for an interactive installation that lets visitors see and touch environmental information. Physical flowers and a digital screen work together as one garden that blooms or wilts with local air quality, electricity consumption, and water use. As a station within Paseo de las Flores, it invites visitors to explore how their surroundings are doing through play, curiosity, and care.
+Living Data Garden is an IoT- and AI-enabled affective data visualization system for an interactive installation that lets visitors explore environmental information. Physical flowers and a digital screen work together as one garden that blooms or wilts with local air quality, electricity consumption, and water use. As a station within Paseo de las Flores, it invites visitors to explore how their surroundings are doing through play, curiosity, and care.
 
 *El Paseo de las Flores is a phygital public-space experience inspired by Mérida's seasonal flower exhibition. Designed as a three-station ecosystem.*
 
