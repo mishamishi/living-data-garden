@@ -1,12 +1,12 @@
 # Living Data Garden ⚘.⋆˚࿔ ✽
-An IoT- and AI-enabled affective data visualization system across phygital and digital interfaces. It translates invisible real-time metrics—air quality, water use, and energy consumption—into a living, interactive garden you can see and feel, where healthy conditions help flowers bloom and environmental stress causes them to wilt.
+Living Data Garden is an IoT- and AI-enabled affective data visualization system for an interactive installation that lets visitors see and touch environmental information. Physical flowers and a digital screen work together as one garden that blooms or wilts with local air quality, electricity consumption, and water use. As a station within Paseo de las Flores, it invites visitors to explore how their surroundings are doing through play, curiosity, and care.
 
-It is part of a phygital public-space experience inspired by Mérida's seasonal flower exhibition (*El Paseo de las Flores*). Designed as a three-station ecosystem.
+*El Paseo de las Flores is a phygital public-space experience inspired by Mérida's seasonal flower exhibition. Designed as a three-station ecosystem.*
 
 ✿ Alongside support for backend environmental data and physical hardware interaction, this repository holds the digital interface for **Living Data Garden**—built to connect with a physical garden setup so people can view the garden state and interact with its environmental data across both.
 
 ## Research Artifact
-**Living Data Garden** doubles as a Research through Design (RtD) artifact grounded in Informatics, Human-Computer Interaction (HCI), and Human-Information Interaction (HII). It investigates how people perceive, make sense of, and collaboratively engage with environmental information in shared public spaces. (It will be adapted.)
+**Living Data Garden** doubles as a Research through Design (RtD) artifact grounded in Informatics, Human-Computer Interaction (HCI), and Human-Information Interaction (HII). It investigates how people perceive, make sense of, and collaboratively engage with environmental information in shared public spaces. (It will be adapted to use only air quality as a case study.)
 
 ## Categories
 Data Visualization,Illustration, Motion Graphics,Front-End Development,Physical Computing,AI
