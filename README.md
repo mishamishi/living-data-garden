@@ -17,7 +17,8 @@ https://readymag.website/u1098496475/5404817/welcometothegarden/
 𖡼.𖤣 𖥧 𖡼.𖤣𖥧 . 𖡼.𖤣 𖥧 𖡼.𖤣 𖥧
 
 ## Status
-Early stage. At the momment the app covers the visual interface and navigation only. Live data, forecasting and AI features are being drafted but not build in just yet, not built yet.
+Functional Manual Mode.** The app is ready for initial probes and testing, featuring a reactive garden that responds dynamically to data-usage simulators, full navigation, and notifications triggered by garden state changes. Live data feeds, forecasting, and AI features are in the design phase for upcoming stages.
+The dashboard needs work and it´s not yet funtional.
 
 ## Screens
 1. **Loading**: logo and tagline, then moves to Home automatically
@@ -39,4 +40,4 @@ Flow: Loading → Home ⇄ Dashboard
 - Design and prototype in Figma
 - Font: CS Sullivan Pixel
 
-## Just Getting started ⸙ ˚࿔
+⸙ ˚࿔
